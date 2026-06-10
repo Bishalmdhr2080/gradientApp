@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+    <div class="container">
+        <button id="firstColor"></button>
+        <button id="secColor"></button>
+    </div>
+    <h2>Copy Your Code Here</h2>
+    <div class="copyCode">
+    </div>
+
+    <script>
+        const btn1 = document.getElementById("firstColor")
+        const btn2 = document.getElementById("secColor")
+        const copyDiv = document.querySelector(".copyCode")
+
+        document.body.style.background =
+            "linear-gradient(to right, #6ce1be, #08dbf4)";
+
+        let rgb1 = "#6ce1be"
+        let rgb2 = "#08dbf4"
+
+        btn1.innerText = rgb1;
+        btn2.innerText = rgb2;
+
+        copyDiv.innerText = `backgroundColor:linear-gradient(to right,${rgb1} ,${rgb2} );`
+
+        const picker1 = () => {
+            let hexCode = "0123456789abcdef"
+            let colors = "#";
+            for (let i = 0; i < 6; i++) {
+                colors = colors + (hexCode[Math.floor(Math.random() * 16)])
+            }
+            return colors
+        }
+
+        const handelButton1 = () => {
+            rgb1 = picker1();
+            btn1.innerHTML = rgb1
+            document.body.style.background = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+            copyDiv.textContent = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+            btn1.style.backgroundColor = rgb1;
+        }
+
+        const handelButton2 = () => {
+            rgb2 = picker1();
+            btn2.innerHTML = rgb2;
+            document.body.style.background = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+            copyDiv.textContent = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+        }
+
+        const copyCodeHandler = () => {
+            navigator.clipboard.writeText(copyDiv.innerText);
+            alert("Copied! ");
+        };
+
+        btn1.addEventListener("click", handelButton1)
+        btn2.addEventListener("click", handelButton2)
+        copyDiv.addEventListener("click", copyCodeHandler)
+    </script>
+</body>
+</html>
